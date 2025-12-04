@@ -7,14 +7,14 @@ const About = forwardRef((props, ref) => (
       <h1 className="about-heading">About Me</h1>
       <p className="about-description">
         <p>
-          I am a Bachelor of Science in Information Technology student, eager to put my knowledge and skills into practice. 
-          Passionate about growth and innovation, I look forward to applying my expertise in real-world professional environments.
-        </p>
+          As a Bachelor of Science in Information Technology student, I’m eager to transform knowledge into impact. 
+          Passionate about growth and innovation, I thrive on applying my technical skills in real-world environments—building solutions that are both functional and forward-thinking.
+      </p>
       </p>
 
       <div className="about-buttons">
         <a
-          href="https://www.canva.com/design/DAG6bL2odLo/FeSIlBtfqsJgqtZW2ewo4Q/edit?utm_content=DAG6bL2odLo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+          href="https://www.canva.com/design/DAG6aOCpdaU/SVmA_eOgeJZEVclMgh6nfw/edit?utm_content=DAG6aOCpdaU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-outline"

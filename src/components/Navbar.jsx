@@ -7,7 +7,7 @@ const Navbar = ({ activeSection, setActiveSection }) => {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <div className="logo" onClick={() => setActiveSection("home")}>GERCAN</div>
+        <div className="logo" onClick={() => setActiveSection("home")}>JACK</div>
 
         <nav className="nav-menu">
           {links.map((link) => (

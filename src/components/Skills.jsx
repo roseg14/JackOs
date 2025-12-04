@@ -7,12 +7,13 @@ const skillsData = [
   { name: "HTML", percent: 90 },
   { name: "C#", percent: 85 },
   { name: "CSS", percent: 90 },
+  { name: "JAVASCRIPT", percent: 90 },
 ];
 
 const Skills = () => (
   <section className="skills-section">
     <h2 className="skills-heading">My Skills</h2>
-    <p className="skills-subtitle">Tools & technologies I use every day.</p>
+    <p className="skills-subtitle">I work with a range of tools and technologies every day to design, build, and refine my projects.</p>
 
     <div className="skills-grid">
       {skillsData.map((skill) => (

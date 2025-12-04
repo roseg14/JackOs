@@ -4,8 +4,8 @@
 body {
   margin: 0;
   font-family: "Segoe UI", Arial, sans-serif;
-  background: linear-gradient(to bottom, #02303C, #18768A); /* dark teal to turquoise gradient */
-  color: #F3ECE2; /* off-white text */
+  background: linear-gradient(to bottom, #FFD87A, #D98E04); /* honey gradient */
+  color: white; /* soft cream text */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -24,8 +24,8 @@ body {
   position: fixed;
   top: 0;
   width: 100%;
-  background-color: #02303C; /* dark teal */
-  border-bottom: 1px solid #18768A; /* lighter turquoise border */
+  background-color: #D98E04; /* honey amber */
+  border-bottom: 1px solid #FFD87A; /* lighter honey border */
   z-index: 1000;
 }
 
@@ -41,7 +41,7 @@ body {
 .logo {
   font-size: 1.2rem;
   font-weight: bold;
-  color: #F3ECE2;
+  color: #FFF8E7;
   cursor: pointer;
   letter-spacing: 1px;
 }
@@ -55,7 +55,7 @@ body {
 .nav-menu button {
   background: none;
   border: none;
-  color: #F3ECE2;
+  color: #FFF8E7;
   font-size: 1rem;
   cursor: pointer;
   transition: color 0.3s ease, border-bottom 0.3s ease;
@@ -63,14 +63,14 @@ body {
 }
 
 .nav-menu button:hover {
-  color: #DFB6B2; /* blush pink accent */
-  border-bottom: 2px solid #DFB6B2;
+  color: #FFB347; /* golden honey accent */
+  border-bottom: 2px solid #FFB347;
 }
 
 .nav-menu button.active {
-  color: #F3ECE2;
+  color: #FFF8E7;
   font-weight: bold;
-  border-bottom: 2px solid #F3ECE2;
+  border-bottom: 2px solid #FFF8E7;
 }
 
 /* ================================
@@ -81,23 +81,23 @@ body {
   background: none;
   border: none;
   font-size: 1.8rem;
-  color: #F3ECE2;
+  color: #FFF8E7;
   cursor: pointer;
 }
 
 .mobile-nav {
   display: none;
   flex-direction: column;
-  background-color: #02303C; /* dark teal */
+  background-color: #D98E04; /* honey amber */
   padding: 1rem 2rem;
-  border-top: 1px solid #18768A;
+  border-top: 1px solid #FFD87A;
   animation: slideDown 0.3s ease;
 }
 
 .mobile-nav button {
   background: none;
   border: none;
-  color: #F3ECE2;
+  color: #FFF8E7;
   font-size: 1rem;
   text-align: left;
   padding: 0.8rem 0;
@@ -106,11 +106,11 @@ body {
 }
 
 .mobile-nav button:hover {
-  color: #DFB6B2;
+  color: #FFB347;
 }
 
 .mobile-nav button.active {
-  color: #FAE5D8;
+  color: #FFF2CC;
   font-weight: bold;
 }
 
@@ -128,9 +128,8 @@ body {
   .hamburger { display: block; }
   .mobile-nav { display: flex; }
 
-  /* Updated flex-direction for home container */
   .home-container {
-    flex-direction: column-reverse; /* Profile image on top */
+    flex-direction: column-reverse;
     text-align: center;
   }
 
@@ -150,7 +149,6 @@ body {
     margin-bottom: 1rem;
   }
 
-  /* Existing responsive styles */
   .skills-grid { grid-template-columns: 1fr; }
   .center-card { grid-column: span 1; }
   .skill-card { text-align: center; }
@@ -190,7 +188,7 @@ main {
   justify-content: center;
   align-items: center;
   text-align: center;
-  color: #F3ECE2; /* off-white text */
+  color: #FFF8E7;
 }
 
 /* ================================
@@ -198,11 +196,11 @@ main {
 ================================ */
 footer {
   text-align: center;
-  background-color: #02303C; /* dark teal */
-  color: #F3ECE2;
+  background-color: #D98E04; /* honey amber */
+  color: #FFF8E7;
   padding: 1rem 0;
   font-size: 0.9rem;
-  border-top: 1px solid #18768A;
+  border-top: 1px solid #FFD87A;
   margin-top: auto; 
 }
 
@@ -214,7 +212,7 @@ footer {
   justify-content: center;
   align-items: center;
   padding: 3rem 2rem 3rem;
-  background: linear-gradient(to bottom, #02303C, #18768A);
+  background: linear-gradient(to bottom, #FFD87A, #D98E04);
 }
 
 .home-container {
@@ -235,33 +233,45 @@ footer {
   font-size: 3.9rem;
   margin-top: 0;
   margin-bottom: 0.5rem;
-  color: #F3ECE2;
+  color: #FFF8E7;
 }
 
 .home-text h2,
 .home-text h3 {
   font-size: 1.6rem;
   margin: 0.5rem 0 0.2rem 0;
-  color: #F3ECE2;
+  color: #FFF8E7;
 }
 
 .home-text h5 {
   font-size: 1rem;
   font-weight: normal;
   margin-bottom: 0;
-  color: #A3C6CB; /* lighter turquoise accent */
+  color: #FFD87A; /* honey highlight */
 }
 
 .home-text p {
   font-size: 1.1rem;
-  color: #A3C6CB; /* lighter turquoise accent */
+  color: #FFD87A;
   margin-bottom: 2rem;
   line-height: 1.6;
+  color: white;
+}
+.home-text p,
+.home-text h5,
+.about-description,
+.skills-subtitle,
+.about-note {
+  color: #FFFFFF;       /* pure white for strong contrast */
+  font-weight: 600;     /* semi-bold for clarity */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); /* optional: adds subtle depth */
 }
 
+
+
 .cta-button {
-  background-color: #18768A; /* turquoise */
-  color: #F3ECE2;
+  background-color: #D98E04; /* honey amber */
+  color: #FFF8E7;
   margin-bottom: 5rem;
   border: none;
   padding: 0.9rem 1.8rem;
@@ -273,7 +283,7 @@ footer {
 }
 
 .cta-button:hover {
-  background-color: #02303C; /* dark teal */
+  background-color: #FFD87A; /* lighter honey */
   transform: scale(1.05);
 }
 
@@ -289,8 +299,8 @@ footer {
   height: 350px;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid #18768A; /* turquoise border */
-  background-image: linear-gradient(135deg, #23ADC2, #18768A);
+  border: 4px solid #FFD87A; /* honey border */
+  background-image: linear-gradient(135deg, #FFD87A, #D98E04);
   background-origin: border-box;
   background-clip: content-box, border-box;
   padding: 4px;
@@ -305,7 +315,7 @@ footer {
   justify-content: center;
   align-items: center;
   padding: 3rem 2rem 3rem;
-  background: linear-gradient(to bottom, #02303C, #18768A);
+  background: linear-gradient(to bottom, #FFD87A, #D98E04);
 }
 
 .about-container {
@@ -317,13 +327,13 @@ footer {
 .about-heading {
   margin-top: 4rem;
   font-size: 5rem;
-  color: #F3ECE2;
+  color: #FFF8E7;
   margin-bottom: 1rem;
 }
 
 .about-description {
   font-size: 1.1rem;
-  color: #A3C6CB; /* lighter turquoise */
+  color: white;
   margin-bottom: 2rem;
   line-height: 1.6;
 }
@@ -337,8 +347,8 @@ footer {
 }
 
 .btn-outline {
-  background-color: #18768A; /* turquoise */
-  color: #F3ECE2;
+  background-color: #D98E04; /* honey amber */
+  color: #FFF8E7;
   margin-bottom: 5rem;
   border: none;
   padding: 0.9rem 1.8rem;
@@ -350,13 +360,13 @@ footer {
 }
 
 .btn-outline:hover {
-  background-color: #02303C; /* dark teal */
+  background-color: #FFD87A; /* lighter honey */
   transform: scale(1.05);
 }
 
 .btn-filled {
-  background-color: #23ADC2; /* bright turquoise */
-  color: #F3ECE2;
+  background-color: #FFB347; /* golden honey */
+  color: #FFF8E7;
   border: none;
   padding: 0.7rem 1.4rem;
   font-size: 1rem;
@@ -366,13 +376,13 @@ footer {
 }
 
 .btn-filled:hover {
-  background-color: #02303C;
+  background-color: #D98E04;
   transform: scale(1.05);
 }
 
 .about-note {
   font-size: 0.9rem;
-  color: #A3C6CB;
+  color: #FFD87A;
 }
 
 /* ================================
@@ -384,22 +394,22 @@ footer {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  background: linear-gradient(to bottom, #02303C, #18768A);
+  background: linear-gradient(to bottom, #FFD87A, #D98E04);
   padding: 1rem 2rem 4rem;
   text-align: center;
-  color: #F3ECE2;
+  color: #FFF8E7;
 }
 
 .skills-heading {
   font-size: 5rem;
   font-weight: bold;
-  color: #F3ECE2;
+  color: #FFF8E7;
   margin: 0 0 0.5rem 0;
 }
 
 .skills-subtitle {
   font-size: 1.1rem;
-  color: #A3C6CB;
+  color: white;
   margin-bottom: 3rem;
 }
 
@@ -412,10 +422,10 @@ footer {
 }
 
 .skill-card {
-  background-color: #0b2a34; /* dark teal shade */
+  background-color: #B87333; /* warm honey-brown */
   padding: 2rem;
   border-radius: 12px;
-  color: #F3ECE2;
+  color: #FFF8E7;
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -428,11 +438,11 @@ footer {
 .skill-card h3 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
-  color: #F3ECE2;
+  color: #FFF8E7;
 }
 
 .skill-bar-container {
-  background-color: #18768A; /* turquoise */
+  background-color: #FFD87A; /* honey highlight */
   border-radius: 8px;
   overflow: hidden;
   height: 12px;
@@ -442,7 +452,7 @@ footer {
 .skill-bar-fill {
   height: 100%;
   width: 0%;
-  background-color: #23ADC2; /* bright turquoise */
+  background-color: #FFB347; /* golden honey */
   border-radius: 8px;
   transition: width 1s ease-in-out;
 }
@@ -450,7 +460,7 @@ footer {
 .skill-percentage {
   margin-top: 0.5rem;
   font-size: 0.9rem;
-  color: #F3ECE2;
+  color: #FFF8E7;
 }
 
 @media (max-width: 768px) {
@@ -459,7 +469,6 @@ footer {
   .skill-card { text-align: center; }
   .skill-label { justify-content: center; gap: 1rem; }
 }
-
 /* ================================
    SCHEDULE SECTION
 ================================ */
@@ -468,10 +477,10 @@ footer {
   margin: 40px auto;
   padding: 20px;
   font-family: "Poppins", sans-serif;
-  background-color: #0b2a34; /* dark teal */
+  background-color: #B87333; /* warm honey-brown */
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   border-radius: 15px;
-  color: #F3ECE2;
+  color: #FFF8E7;
   margin-bottom: 7%;
   box-sizing: border-box;
 }
@@ -481,19 +490,19 @@ footer {
   text-align: center;
   font-weight: 700;
   margin-bottom: 20px;
-  color: #F3ECE2;
+  color: #FFF8E7;
 }
 
 .sched-subtitle {
   font-size: 1.4rem;
   margin: 20px 0 10px;
   font-weight: 600;
-  color: #18768A;
+  color: #FFD87A; /* honey highlight */
   text-align: center;
 }
 
 .sched-inputs {
-  background: #18768A; /* turquoise */
+  background: #FFD87A; /* honey highlight */
   padding: 20px;
   border-radius: 15px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
@@ -512,10 +521,10 @@ footer {
   width: 100%;
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid #18768A;
+  border: 1px solid #FFD87A;
   font-size: 1rem;
-  color: #F3ECE2;
-  background: #0b2a34; /* dark teal */
+  color: #FFF8E7;
+  background: #B87333; /* honey-brown */
   box-sizing: border-box;
 }
 
@@ -524,32 +533,32 @@ footer {
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  color: #F3ECE2;
+  color: #FFF8E7;
   font-weight: 600;
   transition: background 0.3s ease, transform 0.2s ease;
 }
 
-.btn.add { background: #145860; }
-.btn.add:hover { background: #18768A; }
+.btn.add { background: #D98E04; }
+.btn.add:hover { background: #FFD87A; }
 
-.btn.run { background: #10454e; }
-.btn.run:hover { background: #18768A; }
+.btn.run { background: #B87333; }
+.btn.run:hover { background: #FFD87A; }
 
-.btn.reset { background: #082626; }
-.btn.reset:hover { background: #18768A; }
+.btn.reset { background: #A65E00; }
+.btn.reset:hover { background: #FFD87A; }
 
 .sched-table {
   width: 100%;
   border-collapse: collapse;
-  background: #0b2a34;
+  background: #B87333;
   border-radius: 15px;
   overflow-x: auto;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
 .sched-table th {
-  background: #18768A;
-  color: #F3ECE2;
+  background: #FFD87A;
+  color: #02303C;
   padding: 12px;
   font-size: 1rem;
 }
@@ -557,66 +566,63 @@ footer {
 .sched-table td {
   padding: 12px;
   text-align: center;
-  border-bottom: 1px solid #F3ECE2;
-  color: #F3ECE2;
+  border-bottom: 1px solid #FFF8E7;
+  color: #FFF8E7;
 }
 
 .sched-table tr:hover {
-  background: #DFB6B2; 
+  background: #FFB347; 
 }
 
-.green { color: #18768A; font-weight: 600; }
-.yellow { color: #DFB6B2; font-weight: 600; }
-.red { color: #F3ECE2; font-weight: 600; }
+.green { color: #FFD87A; font-weight: 600; }
+.yellow { color: #FFB347; font-weight: 600; }
+.red { color: #FFF8E7; font-weight: 600; }
 
-/* Gantt Chart Container */
-/* Default Desktop / Tablet Layout */
+/* ================================
+   GANTT CHART
+================================ */
 .gantt-container {
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
   margin-top: 20px;
   padding: 15px;
-  background-color: #18768A;
+  background-color: #FFD87A;
   border-radius: 12px;
   box-sizing: border-box;
   justify-content: center;
   overflow-x: auto;
 }
 
-/* Gantt Blocks */
 .gantt-block {
-  background: #0b2a34;
-  border: 2px solid #18768A;
+  background: #B87333;
+  border: 2px solid #FFD87A;
   padding: 20px;
   min-width: 120px;
   max-width: 180px;
   flex: 1 1 120px;
   border-radius: 12px;
-  color: #F3ECE2;
+  color: #FFF8E7;
   text-align: center;
   font-weight: 600;
   box-shadow: 0 4px 8px rgba(0,0,0,0.15);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Idle Block Variant */
 .gantt-block.idle {
-  background: #DFB6B2 !important;
-  border: 2px dashed #18768A;
+  background: #FFB347 !important;
+  border: 2px dashed #FFD87A;
   color: #02303C;
 }
 
-/* Time Label */
 .gantt-time {
   font-size: 0.85rem;
   margin-top: 8px;
   opacity: 0.9;
   display: block;
-  color: #F3ECE2;
+  color: #FFF8E7;
 }
 
-/* 📱 Mobile Layout: Column + Normal Size */
 @media (max-width: 768px) {
   .gantt-container {
     flex-direction: column;     
@@ -640,45 +646,37 @@ footer {
   }
 }
 
-
-
 /* ================================
    ADDITIONAL STYLES & FIXES
 ================================ */
-
-/* Ensure buttons and inputs scale nicely on small screens */
 input, button {
   font-family: inherit;
 }
 
-/* Smooth transitions for hover effects */
 button, .btn, .skill-card {
   transition: all 0.3s ease;
 }
 
-/* Scrollbar styles for better UX on overflow containers */
 .gantt-container::-webkit-scrollbar {
   height: 8px;
 }
 
 .gantt-container::-webkit-scrollbar-track {
-  background: #02303C;
+  background: #D98E04;
   border-radius: 8px;
 }
 
 .gantt-container::-webkit-scrollbar-thumb {
-  background-color: #18768A;
+  background-color: #FFD87A;
   border-radius: 8px;
-  border: 2px solid #02303C;
+  border: 2px solid #D98E04;
 }
 
-/* Accessibility: Focus outlines */
 button:focus, input:focus {
-  outline: 2px solid #DFB6B2;
+  outline: 2px solid #FFB347;
   outline-offset: 2px;
 }
 
-/* Utility classes */
 .text-center {
   text-align: center;
 }
@@ -691,7 +689,6 @@ button:focus, input:focus {
   margin-bottom: 2rem;
 }
 
-/* Fix for profile image on very small screens */
 @media (max-width: 400px) {
   .profile-image {
     width: 150px;
@@ -711,7 +708,6 @@ button:focus, input:focus {
   }
 }
 
-/* Ensure the footer sticks to bottom if content is short */
 html, body {
   height: 100%;
 }
@@ -725,6 +721,7 @@ html, body {
 main {
   flex-grow: 1;
 }
+
 @media (max-width: 768px) {
   .home-text {
     text-align: center;
@@ -736,4 +733,3 @@ main {
     margin-right: auto;
   }
 }
-
