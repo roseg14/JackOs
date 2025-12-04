@@ -1,0 +1,739 @@
+/* ================================
+   GLOBAL STYLES
+================================ */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(to bottom, #02303C, #18768A); /* dark teal to turquoise gradient */
+  color: #F3ECE2; /* off-white text */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ================================
+   NAVBAR
+================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #02303C; /* dark teal */
+  border-bottom: 1px solid #18768A; /* lighter turquoise border */
+  z-index: 1000;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #F3ECE2;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+/* Desktop Menu */
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-menu button {
+  background: none;
+  border: none;
+  color: #F3ECE2;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  padding-bottom: 2px;
+}
+
+.nav-menu button:hover {
+  color: #DFB6B2; /* blush pink accent */
+  border-bottom: 2px solid #DFB6B2;
+}
+
+.nav-menu button.active {
+  color: #F3ECE2;
+  font-weight: bold;
+  border-bottom: 2px solid #F3ECE2;
+}
+
+/* ================================
+   MOBILE NAV
+================================ */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #F3ECE2;
+  cursor: pointer;
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background-color: #02303C; /* dark teal */
+  padding: 1rem 2rem;
+  border-top: 1px solid #18768A;
+  animation: slideDown 0.3s ease;
+}
+
+.mobile-nav button {
+  background: none;
+  border: none;
+  color: #F3ECE2;
+  font-size: 1rem;
+  text-align: left;
+  padding: 0.8rem 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.mobile-nav button:hover {
+  color: #DFB6B2;
+}
+
+.mobile-nav button.active {
+  color: #FAE5D8;
+  font-weight: bold;
+}
+
+/* Animation for dropdown */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   RESPONSIVE BEHAVIOR
+================================ */
+@media (max-width: 768px) {
+  .nav-menu { display: none; }
+  .hamburger { display: block; }
+  .mobile-nav { display: flex; }
+
+  /* Updated flex-direction for home container */
+  .home-container {
+    flex-direction: column-reverse; /* Profile image on top */
+    text-align: center;
+  }
+
+  .home-text {
+    text-align: center;
+  }
+
+  .home-image {
+    margin-top: 2rem;
+    justify-content: center;
+  }
+
+  .profile-image {
+    width: 200px;
+    height: 200px;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  /* Existing responsive styles */
+  .skills-grid { grid-template-columns: 1fr; }
+  .center-card { grid-column: span 1; }
+  .skill-card { text-align: center; }
+  .skill-label { justify-content: center; gap: 1rem; }
+
+  .sched-title { font-size: 2rem; }
+  .sched-subtitle { font-size: 1.2rem; }
+  .sched-inputs { flex-direction: column; gap: 15px; }
+  .sched-inputs input { width: 100%; font-size: 0.95rem; }
+  .sched-inputs button.btn {
+    width: 100%;
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+
+  .sched-table th, 
+  .sched-table td {
+    font-size: 0.9rem;
+    padding: 10px 8px;
+  }
+
+  .gantt-block {
+    padding: 14px;
+  }
+
+  .gantt-container { flex-direction: column; align-items: stretch; }
+  .gantt-block { width: 100%; max-width: none; font-size: 0.95rem; padding: 16px; }
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+main {
+  flex: 1;
+  padding-top: 6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #F3ECE2; /* off-white text */
+}
+
+/* ================================
+   FOOTER
+================================ */
+footer {
+  text-align: center;
+  background-color: #02303C; /* dark teal */
+  color: #F3ECE2;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  border-top: 1px solid #18768A;
+  margin-top: auto; 
+}
+
+/* ================================
+   HOME SECTION
+================================ */
+.home-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem 3rem;
+  background: linear-gradient(to bottom, #02303C, #18768A);
+}
+
+.home-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  width: 100%;
+  gap: 3rem;
+}
+
+.home-text {
+  flex: 1;
+  text-align: left;
+}
+
+.home-text h1 {
+  font-size: 3.9rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #F3ECE2;
+}
+
+.home-text h2,
+.home-text h3 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0 0.2rem 0;
+  color: #F3ECE2;
+}
+
+.home-text h5 {
+  font-size: 1rem;
+  font-weight: normal;
+  margin-bottom: 0;
+  color: #A3C6CB; /* lighter turquoise accent */
+}
+
+.home-text p {
+  font-size: 1.1rem;
+  color: #A3C6CB; /* lighter turquoise accent */
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.cta-button {
+  background-color: #18768A; /* turquoise */
+  color: #F3ECE2;
+  margin-bottom: 5rem;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: #02303C; /* dark teal */
+  transform: scale(1.05);
+}
+
+.home-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.profile-image {
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #18768A; /* turquoise border */
+  background-image: linear-gradient(135deg, #23ADC2, #18768A);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  padding: 4px;
+  margin-top: -40px;
+}
+
+/* ================================
+   ABOUT SECTION
+================================ */
+.about-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem 3rem;
+  background: linear-gradient(to bottom, #02303C, #18768A);
+}
+
+.about-container {
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.about-heading {
+  margin-top: 4rem;
+  font-size: 5rem;
+  color: #F3ECE2;
+  margin-bottom: 1rem;
+}
+
+.about-description {
+  font-size: 1.1rem;
+  color: #A3C6CB; /* lighter turquoise */
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.about-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.btn-outline {
+  background-color: #18768A; /* turquoise */
+  color: #F3ECE2;
+  margin-bottom: 5rem;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: #02303C; /* dark teal */
+  transform: scale(1.05);
+}
+
+.btn-filled {
+  background-color: #23ADC2; /* bright turquoise */
+  color: #F3ECE2;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-filled:hover {
+  background-color: #02303C;
+  transform: scale(1.05);
+}
+
+.about-note {
+  font-size: 0.9rem;
+  color: #A3C6CB;
+}
+
+/* ================================
+   SKILLS SECTION
+================================ */
+.skills-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: linear-gradient(to bottom, #02303C, #18768A);
+  padding: 1rem 2rem 4rem;
+  text-align: center;
+  color: #F3ECE2;
+}
+
+.skills-heading {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #F3ECE2;
+  margin: 0 0 0.5rem 0;
+}
+
+.skills-subtitle {
+  font-size: 1.1rem;
+  color: #A3C6CB;
+  margin-bottom: 3rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.skill-card {
+  background-color: #0b2a34; /* dark teal shade */
+  padding: 2rem;
+  border-radius: 12px;
+  color: #F3ECE2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+
+.skill-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #F3ECE2;
+}
+
+.skill-bar-container {
+  background-color: #18768A; /* turquoise */
+  border-radius: 8px;
+  overflow: hidden;
+  height: 12px;
+  margin-top: 0.5rem;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #23ADC2; /* bright turquoise */
+  border-radius: 8px;
+  transition: width 1s ease-in-out;
+}
+
+.skill-percentage {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #F3ECE2;
+}
+
+@media (max-width: 768px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .center-card { grid-column: span 1; }
+  .skill-card { text-align: center; }
+  .skill-label { justify-content: center; gap: 1rem; }
+}
+
+/* ================================
+   SCHEDULE SECTION
+================================ */
+.sched-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+  background-color: #0b2a34; /* dark teal */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  border-radius: 15px;
+  color: #F3ECE2;
+  margin-bottom: 7%;
+  box-sizing: border-box;
+}
+
+.sched-title {
+  font-size: 4rem;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #F3ECE2;
+}
+
+.sched-subtitle {
+  font-size: 1.4rem;
+  margin: 20px 0 10px;
+  font-weight: 600;
+  color: #18768A;
+  text-align: center;
+}
+
+.sched-inputs {
+  background: #18768A; /* turquoise */
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sched-inputs input {
+  flex: 1;
+  min-width: 140px;
+  max-width: 100%;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #18768A;
+  font-size: 1rem;
+  color: #F3ECE2;
+  background: #0b2a34; /* dark teal */
+  box-sizing: border-box;
+}
+
+.btn {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: #F3ECE2;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn.add { background: #145860; }
+.btn.add:hover { background: #18768A; }
+
+.btn.run { background: #10454e; }
+.btn.run:hover { background: #18768A; }
+
+.btn.reset { background: #082626; }
+.btn.reset:hover { background: #18768A; }
+
+.sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0b2a34;
+  border-radius: 15px;
+  overflow-x: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.sched-table th {
+  background: #18768A;
+  color: #F3ECE2;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.sched-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #F3ECE2;
+  color: #F3ECE2;
+}
+
+.sched-table tr:hover {
+  background: #DFB6B2; 
+}
+
+.green { color: #18768A; font-weight: 600; }
+.yellow { color: #DFB6B2; font-weight: 600; }
+.red { color: #F3ECE2; font-weight: 600; }
+
+/* Gantt Chart Container */
+/* Default Desktop / Tablet Layout */
+.gantt-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #18768A;
+  border-radius: 12px;
+  box-sizing: border-box;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+/* Gantt Blocks */
+.gantt-block {
+  background: #0b2a34;
+  border: 2px solid #18768A;
+  padding: 20px;
+  min-width: 120px;
+  max-width: 180px;
+  flex: 1 1 120px;
+  border-radius: 12px;
+  color: #F3ECE2;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Idle Block Variant */
+.gantt-block.idle {
+  background: #DFB6B2 !important;
+  border: 2px dashed #18768A;
+  color: #02303C;
+}
+
+/* Time Label */
+.gantt-time {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  opacity: 0.9;
+  display: block;
+  color: #F3ECE2;
+}
+
+/* 📱 Mobile Layout: Column + Normal Size */
+@media (max-width: 768px) {
+  .gantt-container {
+    flex-direction: column;     
+    align-items: center;         
+    overflow-x: hidden;        
+  }
+
+  .gantt-block {
+    width: 90%;                 
+    max-width: 500px;            
+    font-size: 1rem;            
+    padding: 18px;              
+  }
+}
+
+@media (max-width: 480px) {
+  .gantt-block {
+    width: 95%;                 
+    font-size: 0.95rem;
+    padding: 16px;
+  }
+}
+
+
+
+/* ================================
+   ADDITIONAL STYLES & FIXES
+================================ */
+
+/* Ensure buttons and inputs scale nicely on small screens */
+input, button {
+  font-family: inherit;
+}
+
+/* Smooth transitions for hover effects */
+button, .btn, .skill-card {
+  transition: all 0.3s ease;
+}
+
+/* Scrollbar styles for better UX on overflow containers */
+.gantt-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.gantt-container::-webkit-scrollbar-track {
+  background: #02303C;
+  border-radius: 8px;
+}
+
+.gantt-container::-webkit-scrollbar-thumb {
+  background-color: #18768A;
+  border-radius: 8px;
+  border: 2px solid #02303C;
+}
+
+/* Accessibility: Focus outlines */
+button:focus, input:focus {
+  outline: 2px solid #DFB6B2;
+  outline-offset: 2px;
+}
+
+/* Utility classes */
+.text-center {
+  text-align: center;
+}
+
+.mb-1 {
+  margin-bottom: 1rem;
+}
+
+.mb-2 {
+  margin-bottom: 2rem;
+}
+
+/* Fix for profile image on very small screens */
+@media (max-width: 400px) {
+  .profile-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .home-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .skills-heading, .about-heading {
+    font-size: 3.5rem;
+  }
+
+  .sched-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* Ensure the footer sticks to bottom if content is short */
+html, body {
+  height: 100%;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex-grow: 1;
+}
+@media (max-width: 768px) {
+  .home-text {
+    text-align: center;
+  }
+
+  .cta-button {
+    display: inline-block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
